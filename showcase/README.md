@@ -81,7 +81,8 @@ These are flags for review, not confirmed errors in OpenStreetMap.
 
 ## Rebuild
 
-From the repository root, offline:
+Install the development extras from the repository root with
+`python -m pip install -e ".[dev]"`. Then rebuild offline:
 
 ```bash
 python showcase/make_showcase.py      # map.geojson, map.png, index.html
