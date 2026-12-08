@@ -44,6 +44,13 @@ def test_geojson_matches_committed(built):
     assert _same(fresh, committed)
 
 
+def test_interactive_html_matches_committed(built):
+    out, _ = built
+    assert (out / "index.html").read_text(encoding="utf-8") == (
+        SHOWCASE / "index.html"
+    ).read_text(encoding="utf-8")
+
+
 def test_result_is_lon_lat_in_cairo(built):
     out, summary = built
     data = json.loads((out / "map.geojson").read_text(encoding="utf-8"))

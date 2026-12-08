@@ -3,7 +3,12 @@ name: Deploy docs to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: [docs/**]
+    paths:
+      - 'docs/**'
+      - 'showcase/index.html'
+      - 'showcase/map.geojson'
+      - 'showcase/map.png'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +29,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stage Cairo showcase with the docs
+        run: |
+          mkdir -p docs/showcase
+          cp showcase/index.html showcase/map.geojson showcase/map.png docs/showcase/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
