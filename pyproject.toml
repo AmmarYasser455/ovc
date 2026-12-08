@@ -51,6 +51,10 @@ dev = [
   "pytest>=8.0",
   "pytest-cov>=4.0",
   "pre-commit>=3.0",
+  "matplotlib",
+  "nbformat",
+  "nbclient",
+  "ipykernel",
 ]
 
 [project.urls]
